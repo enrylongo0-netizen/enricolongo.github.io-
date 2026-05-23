@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Enrico Longo — Capstone Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+  :root {
+    --cream: #F5F0E8; --ivory: #FAF7F2; --navy: #1C2B4A; --navy-light: #2E4270;
+    --terracotta: #C0623A; --terra-light: #D4825F; --gold: #A8884A; --gold-light: #C4A96A;
+    --text: #2A2420; --text-mid: #4A3F38; --text-light: #7A6E66; --border: #D8CFBE;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'EB Garamond', Georgia, serif; background: var(--ivory); color: var(--text); font-size: 18px; line-height: 1.75; }
+  nav { position: fixed; top:0; left:0; right:0; z-index:100; background: var(--navy); display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 56px; border-bottom: 2px solid var(--gold); }
+  nav .logo { font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  nav ul { list-style:none; display:flex; gap:1.6rem; flex-wrap:wrap; }
+  nav ul li a { color: #C8BFB0; text-decoration: none; font-family: 'EB Garamond', serif; font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+  nav ul li a:hover { color: var(--gold-light); }
+  #hero { min-height: 100vh; background: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6rem 2rem 4rem; position: relative; overflow: hidden; }
+  #hero::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 60% 40%, rgba(192,98,58,0.12) 0%, transparent 65%), radial-gradient(ellipse at 20% 70%, rgba(168,136,74,0.08) 0%, transparent 50%); pointer-events:none; }
+  .hero-ornament { color: var(--gold); font-size: 1.2rem; letter-spacing: 0.5em; text-transform: uppercase; font-family: 'EB Garamond', serif; margin-bottom: 1.5rem; opacity: 0.8; }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 7vw, 6rem); font-weight: 700; color: #F0E8D8; letter-spacing: 0.04em; line-height: 1.1; }
+  .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 2.5vw, 1.4rem); color: var(--gold-light); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.8rem; }
+  .hero-divider { width: 80px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 2rem auto; }
+  .hero-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1rem, 2vw, 1.25rem); color: #C8BFB0; max-width: 680px; line-height: 1.8; }
+  .hero-school { margin-top: 2.5rem; font-family: 'EB Garamond', serif; font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase; color: #8A8070; }
+  .scroll-hint { position: absolute; bottom: 2rem; left:50%; transform:translateX(-50%); color: var(--gold); opacity:0.5; font-size:1.5rem; animation: bounce 2s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+  section { padding: 5rem 0; }
+  section:nth-child(even) { background: var(--cream); }
+  .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+  .section-label { font-family: 'EB Garamond', serif; font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.5rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; color: var(--navy); line-height: 1.2; margin-bottom: 0.5rem; }
+  .section-rule { width: 50px; height: 2px; background: var(--terracotta); margin: 1.2rem 0 2.5rem; }
+  p { margin-bottom: 1.1rem; color: var(--text-mid); }
+  p:last-child { margin-bottom:0; }
+  .pullquote { border-left: 3px solid var(--gold); padding: 1rem 1.5rem; margin: 2rem 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; color: var(--navy); background: rgba(168,136,74,0.06); }
+  .courses-grid { display:flex; flex-direction:column; gap:1.5rem; }
+  .course-card { border: 1px solid var(--border); border-left: 4px solid var(--terracotta); background: var(--ivory); padding: 1.5rem 2rem; transition: box-shadow 0.2s, transform 0.2s; }
+  .course-card:hover { box-shadow: 0 4px 20px rgba(28,43,74,0.1); transform: translateX(3px); }
+  .course-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem; }
+  .course-name { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:600; color:var(--navy); }
+  .course-meta { font-size:0.82rem; color:var(--text-light); letter-spacing:0.05em; margin-top:0.2rem; font-family:'EB Garamond',serif; }
+  .course-grade { font-family:'Playfair Display',serif; font-weight:700; font-size:1.2rem; color: var(--terracotta); white-space:nowrap; }
+  .course-body { font-size:0.97rem; color:var(--text-mid); }
+  .course-skills { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:1rem; }
+  .skill-tag { background: var(--navy); color: #C8BFB0; font-family:'EB Garamond',serif; font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase; padding: 0.2rem 0.7rem; border-radius:2px; }
+  .timeline { position:relative; padding-left:2rem; }
+  .timeline::before { content:''; position:absolute; left:6px; top:0; bottom:0; width:2px; background: linear-gradient(to bottom, var(--gold), var(--terracotta)); }
+  .timeline-item { position:relative; margin-bottom:2.2rem; }
+  .timeline-item::before { content:''; position:absolute; left:-2rem; top:0.45rem; width:10px; height:10px; border-radius:50%; background:var(--ivory); border:2px solid var(--gold); }
+  .timeline-year { font-family:'EB Garamond',serif; font-size:0.8rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.2rem; }
+  .timeline-title { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:600; color:var(--navy); }
+  .timeline-loc { font-size:0.88rem; color:var(--terracotta); font-style:italic; margin-bottom:0.4rem; }
+  .timeline-desc { font-size:0.96rem; color:var(--text-mid); }
+  .comp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; }
+  .comp-card { background:var(--ivory); border:1px solid var(--border); padding:1.5rem; text-align:center; transition: box-shadow 0.2s; }
+  .comp-card:hover { box-shadow:0 4px 16px rgba(28,43,74,0.1); }
+  .comp-icon { font-size:2rem; margin-bottom:0.8rem; }
+  .comp-title { font-family:'Playfair Display',serif; font-size:1rem; font-weight:600; color:var(--navy); margin-bottom:0.5rem; }
+  .comp-text { font-size:0.88rem; color:var(--text-mid); line-height:1.6; }
+  .future-block { border:1px solid var(--border); padding:2rem; margin-bottom:1.5rem; background:var(--ivory); border-top:3px solid var(--navy); }
+  .future-block h3 { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--navy); margin-bottom:0.8rem; }
+  .resume-placeholder { border:2px dashed var(--border); padding:3rem 2rem; text-align:center; background:var(--ivory); }
+  .resume-placeholder .rp-icon { font-size:2.5rem; margin-bottom:1rem; opacity:0.5; }
+  .resume-placeholder h3 { font-family:'Playfair Display',serif; color:var(--navy); font-size:1.3rem; margin-bottom:0.5rem; }
+  .resume-placeholder p { font-size:0.95rem; color:var(--text-light); margin-bottom:1.2rem; }
+  .resume-template { margin-top:2rem; text-align:left; }
+  .rt-section { margin-bottom:1.8rem; }
+  .rt-heading { font-family:'Playfair Display',serif; font-size:0.9rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--navy); border-bottom:1px solid var(--border); padding-bottom:0.3rem; margin-bottom:0.8rem; }
+  .rt-item { margin-bottom:0.8rem; }
+  .rt-item-header { display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.3rem; }
+  .rt-item-title { font-family:'Playfair Display',serif; font-size:1rem; color:var(--navy); font-weight:600; }
+  .rt-item-date { font-size:0.85rem; color:var(--text-light); font-style:italic; }
+  .rt-item-sub { font-size:0.9rem; color:var(--terracotta); margin-bottom:0.2rem; }
+  .rt-item-desc { font-size:0.9rem; color:var(--text-mid); }
+  #conclusion { background:var(--navy); }
+  #conclusion .section-label { color:var(--gold-light); }
+  #conclusion .section-title { color:#F0E8D8; }
+  #conclusion .section-rule { background:var(--gold); }
+  #conclusion p { color:#C0B8AC; }
+  .closing-quote { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(1.2rem,2.5vw,1.6rem); color: var(--gold-light); text-align:center; margin:3rem auto 0; max-width:620px; line-height:1.7; border-top:1px solid rgba(168,136,74,0.3); padding-top:2.5rem; }
+  footer { background:var(--navy); border-top:1px solid rgba(168,136,74,0.2); text-align:center; padding:1.5rem; font-size:0.82rem; color:#5A5048; letter-spacing:0.1em; text-transform:uppercase; font-family:'EB Garamond',serif; }
+  @media(max-width:700px){ nav ul { display:none; } .course-header { flex-direction:column; } .comp-grid { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">E. Longo</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#academics">Academics</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#competencies">Competencies</a></li>
+    <li><a href="#future">Future</a></li>
+    <li><a href="#resume">Résumé</a></li>
+    <li><a href="#conclusion">Reflection</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-ornament">✦ Graduation Capstone Portfolio ✦</div>
+  <div class="hero-name">Enrico Longo</div>
+  <div class="hero-subtitle">Brentwood College School &nbsp;·&nbsp; Mill Bay, BC &nbsp;·&nbsp; 2025–2026</div>
+  <div class="hero-divider"></div>
+  <div class="hero-quote">"I came to Canada speaking broken English, carrying a learning difference I had spent years fighting against, and not entirely sure who I was. One year later, I leave with something I didn't expect: clarity."</div>
+  <div class="hero-school">Turin, Italy &nbsp;·&nbsp; Grade 12</div>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<!-- WHO I AM -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">Section I</div>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="section-rule"></div>
+    <p>I grew up in Turin, Italy — a city of industry, culture, and quiet pride. From the outside, my early years looked full: four years of competitive American football, reaching the national championship; three summers working at a STEM camp for children at the UN Campus; volunteer work in the Dominican Republic and Spain. On paper, an active life. In practice, a young man still searching for the thing that would make sense of all of it.</p>
+    <p>I was also diagnosed with dyslexia and ADHD. These are not footnotes — they are central to who I am. For years I experienced them as limitations, as the reason I had to work twice as hard to reach the same place as everyone else in a traditional classroom. That framing cost me a great deal of energy. What I eventually understood — and what Brentwood helped me finally see clearly — is that a different architecture of mind is not a deficit. It is simply a different way of moving through the world. Slower in some places, faster in others, and often more alive to what others miss.</p>
+    <div class="pullquote">"For a long time I thought the difficulty was the problem. Then I understood it was the education."</div>
+    <p>Beyond sport and academics, I am someone who travels — not as a tourist, but as a student of place. What draws me to new countries is not the landmarks but the texture of daily life: the way people eat, the way they argue, the things they laugh at, the pace at which they walk. My volunteer experiences were not just acts of service — they were invitations into realities far removed from my own. They taught me that understanding another culture requires something more fundamental than curiosity. It requires patience. The patience to listen before speaking. To observe before concluding. To sit with not-knowing long enough for something real to emerge. Travelling, I have come to believe, does not only teach you to share — it teaches you, above all, to listen.</p>
+    <p>I also love cinema, political history, and the kind of long conversations about ideas that start at dinner and end somewhere else entirely. I am drawn to the question of how societies are built — and broken — and what it takes to hold them together. These are not academic interests. They are the questions I carry with me constantly, and they are the reason I know, with unusual clarity for someone my age, what I want to do with my life.</p>
+    <p>I believe in service before self. I believe that privilege — of education, of opportunity, of mobility — comes with responsibility. And I believe that the people who matter most are not those who leave in search of something better, but those who stay and build it.</p>
+  </div>
+</section>
+
+<!-- THE JOURNEY -->
+<section id="journey">
+  <div class="container">
+    <div class="section-label">Section II</div>
+    <h2 class="section-title">The Journey</h2>
+    <div class="section-rule"></div>
+    <p>Arriving at Brentwood in September 2025 meant stepping into a full English-language academic environment for the first time — living, studying, and thinking in a language that was not my own. For a student with dyslexia, the written word is already a complex negotiation. In a second language, that complexity multiplied. The first months were the hardest of my academic life.</p>
+    <p>AP Macroeconomics was where that difficulty became most concrete. Memorising terminology, understanding the logic of supply and demand shifts, holding together the relationship between monetary and fiscal policy — all of it in English, all of it new, all of it at once. There were evenings when the gap between what I understood and what was being asked of me felt unbridgeable. But I did not walk away from that gap. I sat with it. And slowly, I began to fill it — with diagrams, with practice questions, with websites designed for active exercise rather than passive reading. What I built in that struggle was not just an understanding of macroeconomics. It was a study foundation I will carry directly into economics and law next year, one built on genuine comprehension rather than memorisation alone.</p>
+    <div class="pullquote">"I stopped trying to learn by remembering. I started learning by doing."</div>
+    <p>That was the shift. In Political Studies, rather than reading and hoping the ideas would stick, I began practising continuously — answering open questions after watching lecture content, testing myself with small quizzes, engaging with material as if I were already being examined on it. The difference was immediate. I was no longer waiting to understand before participating. I was participating in order to understand. My teachers noticed. My results reflected it. But more than either of those things — I felt it.</p>
+    <p>The deeper shift, though, was not academic. It came from watching the people around me. Classmates from a dozen different countries, each of them carrying their own relationship to home — some eager to leave it behind, some already planning their return. And in listening to them, I began to hear something I had never quite articulated before: the particular emptiness that comes from chasing achievement purely for oneself. The dissatisfaction of building a life far from family, from childhood friends, from the country that formed you — and realising that what you have built, however impressive, belongs to no one but you.</p>
+    <p>Running away is not always the path adjacent to happiness or personal fulfilment. Sometimes, running away is simply easier than going back. And easier, I have come to understand, is not the same as better.</p>
+    <div class="pullquote">"Italy was always the reference point I returned to. It took a year abroad to understand why."</div>
+    <p>I realized that what I had always taken for granted — two thousand years of history, unparalleled artistic and culinary heritage, landscapes that exist nowhere else on earth — is, in the eyes of the world, extraordinary. And yet at home, it is met with chronic disaffection. A generation that dreams of leaving. I decided, with full conviction, that I did not want to be part of that story. I wanted to be part of a different one.</p>
+  </div>
+</section>
+
+<!-- ACADEMICS -->
+<section id="academics">
+  <div class="container">
+    <div class="section-label">Section III</div>
+    <h2 class="section-title">Academic Learning</h2>
+    <div class="section-rule"></div>
+    <div class="courses-grid">
+
+      <!-- POLITICAL STUDIES -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-name">Political Studies 12</div>
+            <div class="course-meta">Teacher: V. Pasquale</div>
+          </div>
+          <div class="course-grade">85% — B</div>
+        </div>
+        <div class="course-body">
+          <p>The subject that crystallized my future direction — and the one I will carry furthest beyond Brentwood. What made it exceptional was not only the content, but Mr. Pasquale's approach to teaching it. His method was never limited to the mechanics of current events. It went deeper: into the philosophy behind political action, into the logic that drives the decisions of those who hold power. We spent significant time studying figures like Trump and, more recently, Putin — not simply as news stories, but as case studies in how ideology, ego, and institutional structure intersect to shape history.</p>
+          <p>That approach gave me something I had not expected: a framework. A way of reading the world that goes beyond headlines and asks, always, what is the underlying logic here? Who benefits? What does this reveal about the system that produced it? These are questions I now ask instinctively, and I intend to spend years refining the ability to answer them. My teacher noted that I have a great deal to contribute to discussions on political theory and society — and I intend to keep contributing, well beyond this classroom.</p>
+          <p><strong>What I learned:</strong> How power works. How ideology becomes action. How to read political figures not just as personalities but as products of the systems they inhabit — and the systems they reshape.</p>
+        </div>
+        <div class="course-skills">
+          <span class="skill-tag">Critical Analysis</span>
+          <span class="skill-tag">Argumentation</span>
+          <span class="skill-tag">Political Literacy</span>
+          <span class="skill-tag">Ideological Frameworks</span>
+        </div>
+      </div>
+
+      <!-- MATHEMATICS -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-name">Foundations of Mathematics 12</div>
+            <div class="course-meta">Teacher: K. Coull</div>
+          </div>
+          <div class="course-grade">80% — B</div>
+        </div>
+        <div class="course-body">
+          <p>I will be honest: I came into this class assuming it would be the easiest on my timetable. I underestimated it — and that assumption cost me early engagement. But as the lessons progressed, something shifted. Ms. Coull had a way of making mathematical concepts feel current and relevant rather than abstract. The calculations we worked through — profit margins, long and short-term investment returns, percentage growth — were not exercises on a page. They were tools for understanding the real world. Her habit of weaving in personal experience made each lesson feel grounded in something lived rather than merely theoretical.</p>
+          <p>I joined late and had ground to recover. My teacher expressed confidence in my potential to improve — and I delivered. What I took from this course is a lesson that applies well beyond mathematics: assumptions about difficulty are usually wrong in both directions, and the subjects you dismiss early are often the ones that surprise you most.</p>
+          <p><strong>What I learned:</strong> Combinatorics, permutations, the fundamental counting principle, and the practical mathematics of investment and profit — tools I expect to use directly in the economics study ahead of me.</p>
+        </div>
+        <div class="course-skills">
+          <span class="skill-tag">Logical Reasoning</span>
+          <span class="skill-tag">Problem Solving</span>
+          <span class="skill-tag">Intellectual Honesty</span>
+          <span class="skill-tag">Financial Literacy</span>
+        </div>
+      </div>
+
+      <!-- MUSIC -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-name">Composition & Production 12: Rock Band</div>
+            <div class="course-meta">Teacher: S. McGill</div>
+          </div>
+          <div class="course-grade">79% — B</div>
+        </div>
+        <div class="course-body">
+          <p>I will say something that most people might not: I am not passionate about composing music. But I am deeply passionate about listening to it. My relationship with music has always been as an audience — someone who sits with a track and mentally unpacks its layers, hearing how each individual part contributes to something larger than itself. That particular kind of attention, I have come to believe, is its own skill.</p>
+          <p>This course challenged me to move from listener to maker — and in doing so, it taught me something more valuable than composition technique. It taught me to recognise my limits clearly and without shame. Not every form of engagement with an art form requires you to produce it. Sometimes the most honest thing you can do is understand where your contribution ends and where your appreciation begins. I leave this class a better listener, a more technically literate one — and with a clearer sense of who I am creatively.</p>
+          <p><strong>What I learned:</strong> Music production techniques, the architecture of sound, and — perhaps most usefully — the difference between a passion for making and a passion for understanding.</p>
+        </div>
+        <div class="course-skills">
+          <span class="skill-tag">Self-Awareness</span>
+          <span class="skill-tag">Ableton</span>
+          <span class="skill-tag">Creative Listening</span>
+          <span class="skill-tag">Knowing Your Limits</span>
+        </div>
+      </div>
+
+      <!-- ENGLISH -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-name">English First Peoples 12</div>
+            <div class="course-meta">Teacher: R. Skardal</div>
+          </div>
+          <div class="course-grade">70% — C+</div>
+        </div>
+        <div class="course-body">
+          <p>My most linguistically demanding course — literary analysis, textual quotation, and critical writing, all in English, all at grade 12 level. What made it manageable, gradually, was one thing above all: reading continuously. Not just assigned texts, but anything in English — articles, essays, commentary. Each page was a small act of immersion, and over weeks and months that immersion compounded. The language became less foreign. The sentences became less effortful. For a student with dyslexia working in his second language, that progress was neither fast nor linear — but it was real, and it was built deliberately.</p>
+          <p>The grade reflects the difficulty of the climb. What it does not reflect is what I actually gained. By the end of the year, I possessed skills I had barely had at the start: the ability to construct a written argument in English, to articulate ideas orally in class discussions, to engage with complex literary themes and connect them to broader cultural questions. These did not come naturally. They came from continuous practice — in reading, in speaking, in writing, and in the willingness to redo work until it was better. My teacher commended exactly that willingness. It cost me something. I chose it anyway, and I would choose it again.</p>
+          <p><strong>What I learned:</strong> How to read critically, how to substantiate analysis with textual evidence.</p>
+        </div>
+        <div class="course-skills">
+          <span class="skill-tag">Close Reading</span>
+          <span class="skill-tag">Literary Interpretation</span>
+          <span class="skill-tag">Perseverance</span>
+        </div>
+      </div>
+
+      <!-- AP MACRO -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-name">AP Macroeconomics 12</div>
+            <div class="course-meta">Teacher: J. Napier</div>
+          </div>
+          <div class="course-grade">54% — C−</div>
+        </div>
+        <div class="course-body">
+          <p>This is the grade I am most honest about, and most proud of — not for the number, but for what happened around it. I came into this course late, underprepared, and at a moment when I was still finding my footing at Brentwood. My teacher described my response as marked by admirable spirit, and noted that I showed the most significant improvement in the class.</p>
+          <p>If I could speak to myself on the first day of that course, I would say this: start practically, from unit one. Do the quizzes. Watch the videos. Stay on top of every end-of-unit exam — because in subjects like macroeconomics, political studies, and mathematics, the early units are not introductions to be skimmed. They are the foundations on which everything else is built. Miss them, and you spend the rest of the year catching up to a moving target. I learned that the hard way — and the learning stuck precisely because it cost me. Memorising terminology, understanding the logic of supply and demand shifts, holding together the relationship between monetary and fiscal policy — all of it in English, all of it new. But those foundations, built slowly and practically, are ones I will carry directly into economics and law next year.</p>
+          <p>What I took from this course goes beyond supply and demand curves. I now understand that sequential subjects require sequential commitment. That you cannot defer engagement and expect to recover easily. And that the most significant improvements are rarely the most visible ones — they happen in the gap between where you started and where you ended, not in the final number on a report card.</p>
+          <p><strong>What I learned:</strong> Macroeconomic principles, data interpretation, graphing and modelling — and a study methodology I will apply directly to economics and law next year.</p>
+        </div>
+        <div class="course-skills">
+          <span class="skill-tag">Resilience</span>
+          <span class="skill-tag">Intellectual Honesty</span>
+          <span class="skill-tag">Sequential Thinking</span>
+          <span class="skill-tag">Recovery</span>
+        </div>
+      </div>
+
+      <!-- SOCCER -->
+      <div class="course-card" style="border-left-color:var(--gold);">
+        <div class="course-header">
+          <div>
+            <div class="course-name">Soccer: Boys</div>
+            <div class="course-meta">Coaches: E. Deline, P. Collis, W. Barrett</div>
+          </div>
+          <div class="course-grade" style="color:var(--gold);">88% — A</div>
+        </div>
+        <div class="course-body">
+          <p>My coaches wrote that no amount of bad weather could dampen my energy, and that I helped elevate the standard of the entire group. Soccer at Brentwood was more than sport — it was community, identity, and one of the places where I felt most fully myself during a year that asked me to reinvent many things.</p>
+          <p><strong>Assessment:</strong> Proficient High — Active Living & Social/Community Health.</p>
+        </div>
+        <div class="course-skills">
+          <span class="skill-tag">Leadership</span>
+          <span class="skill-tag">Team Cohesion</span>
+          <span class="skill-tag">Resilience</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXTRACURRICULAR -->
+<section id="activities">
+  <div class="container">
+    <div class="section-label">Sections IV & V</div>
+    <h2 class="section-title">Extracurricular & Volunteer Experience</h2>
+    <div class="section-rule"></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">Sept 2019 – June 2023</div>
+        <div class="timeline-title">Giaguari American Football Team</div>
+        <div class="timeline-loc">Turin, Italy</div>
+        <div class="timeline-desc">Member of the U15 national team. National Champions in 2021. Four years of competitive sport taught me discipline, collective responsibility, and how to perform under pressure in a team that depends on every individual doing their part.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">July 2019</div>
+        <div class="timeline-title">Giffoni Film Festival — Jury Member</div>
+        <div class="timeline-loc">Giffoni Valle Piana, Italy</div>
+        <div class="timeline-desc">Selected as a jury member for the 49th edition of one of the world's most important film festivals for children and youth. An early experience of being trusted to evaluate, to form an opinion, and to defend it.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">June 2022, 2023, 2024</div>
+        <div class="timeline-title">Bricks 4 Kidz — Summer Camp Assistant</div>
+        <div class="timeline-loc">UN Campus, Turin, Italy</div>
+        <div class="timeline-desc">Supporting STEM education and entertainment activities for children aged 6–12. Three consecutive years of working with young learners reinforced my belief that education — done well — is one of the most powerful tools for social change.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">July 2023</div>
+        <div class="timeline-title">NPH Solidarity Camp — Volunteer</div>
+        <div class="timeline-loc">Santo Domingo, Dominican Republic</div>
+        <div class="timeline-desc">Contributed to daily activities including cooking, gardening, and maintenance. Engaged in building homes, cleaning public spaces, and organizing sports tournaments for local children. This was the experience that first made service concrete — not as an abstraction, but as physical, daily, unglamorous, necessary work.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">July 2024</div>
+        <div class="timeline-title">Instituto Haminghway — Football Assistant</div>
+        <div class="timeline-loc">Bilbao, Spain</div>
+        <div class="timeline-desc">Led and supported training sessions with children in underprivileged areas. This experience showed me what it means to use a skill you have — in my case, sport — in service of a community that needs it.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">September 2024</div>
+        <div class="timeline-title">CYL Academy</div>
+        <div class="timeline-loc">Varzi, Italy</div>
+        <div class="timeline-desc">Completion of an educational program for youth aged 10–17 focused on fostering love for culture and knowledge through the 3D Reading method.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2024 / 2025</div>
+        <div class="timeline-title">Students' Council Representative</div>
+        <div class="timeline-loc">M. Mazzarello High School, Turin</div>
+        <div class="timeline-desc">Elected as the institutional representative of my class. My first experience of formal responsibility within an institution, and of navigating collective decision-making on behalf of others.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCIES -->
+<section id="competencies">
+  <div class="container">
+    <div class="section-label">Section VI</div>
+    <h2 class="section-title">Core Competencies</h2>
+    <div class="section-rule"></div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-icon">🗣</div>
+        <div class="comp-title">Communication</div>
+        <div class="comp-text">Impromptu speeches, podcast-format literary discussions, and political debates — all delivered in a language that was not my own, at grade 12 level. I learned that communication is not about perfection. It is about having something real to say, and the courage to say it clearly.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon">⚖️</div>
+        <div class="comp-title">Critical Thinking</div>
+        <div class="comp-text">Political Studies and Macroeconomics demanded that I question assumptions — mine and others'. I learned to distinguish between what I feel and what I can argue. Between an opinion and an analysis.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon">🎵</div>
+        <div class="comp-title">Creative Thinking</div>
+        <div class="comp-text">Music Production showed me that creativity is not inspiration — it is iteration. You make something bad, then less bad, then something you're proud of. The same process applies to ideas, arguments, and plans.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon">🤝</div>
+        <div class="comp-title">Personal & Social Responsibility</div>
+        <div class="comp-text">From the football fields of Bilbao to the streets of Santo Domingo, from a student council seat in Turin to the decision — at seventeen — to return to Italy and work toward something larger than myself. I have come to understand that opportunity is not a gift to keep. It is a resource to deploy in service of others.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future">
+  <div class="container">
+    <div class="section-label">Section IX</div>
+    <h2 class="section-title">Post-Secondary & Future Plans</h2>
+    <div class="section-rule"></div>
+    <div class="future-block">
+      <h3>Why Political Science</h3>
+      <p>I did not arrive at Brentwood planning to study politics. What changed was exposure — to ideas, to people from different countries and systems, to courses that asked me to think about how societies function and why they fail. Political Studies showed me that the questions I had been asking informally my whole life — about justice, about leadership, about what a country owes its citizens — are, in fact, a field of study. One I want to spend years inside.</p>
+    </div>
+    <div class="future-block">
+      <h3>Why Italy</h3>
+      <p>Spending a year abroad clarified something I might never have understood had I stayed home: Italy is extraordinary, and Italians have largely forgotten it. Two thousand years of history, unparalleled artistic heritage, one of the world's great culinary traditions, landscapes that exist nowhere else on earth — and yet, many who live there have developed a chronic disaffection for their own country. A collective resignation. A habit of leaving.</p>
+      <p>But what troubles me most is not the leaving itself. It is the indifference that comes with it — the quiet conviction that nothing can be changed, that it is too late, and that one person's disengagement causes no real harm. That kind of thinking, multiplied across a generation, is precisely how a country loses itself. Apathy is not neutral. It is a choice, and it has consequences.</p>
+      <p>I understand why people leave. The institutions are slow, the bureaucracy is suffocating, the opportunities for young people are insufficient. But I also believe that a country with Italy's resources does not have to be this way. And that the reason it remains this way, in part, is that the people who could change it keep leaving — and stop caring.</p>
+    </div>
+    <div class="future-block">
+      <h3>The Plan</h3>
+      <p>I will return to Italy to complete my fifth year of high school — recovering subjects I consider essential: Philosophy, Human Sciences, Italian Literature. These are not electives. They are foundations. After that, I intend to study Political Science at university level. Two institutions I am actively considering are Università Bocconi in Milan, for its rigorous approach to economics, governance and public policy, and LUISS Guido Carli in Rome — one of Italy's most prestigious universities for political science and international relations, and a place deeply connected to Italian public and institutional life. Both represent the kind of environment where ideas meet consequence.</p>
+      <p>Long term: public life. The details are still forming, but the direction is clear.</p>
+    </div>
+    <div class="pullquote">"I am not returning to Italy because I failed abroad. I am returning because I succeeded — at understanding what I actually want, and where I actually need to be."</div>
+  </div>
+</section>
+
+
+
+<!-- CONCLUSION -->
+<section id="conclusion">
+  <div class="container">
+    <div class="section-label">Section X</div>
+    <h2 class="section-title">Reflection & Conclusion</h2>
+    <div class="section-rule"></div>
+    <p>I arrived at Brentwood in September 2025 not knowing if I could survive a full academic year in English. I leave in June 2026 having studied AP Macroeconomics, political theory, literary analysis, and music composition — all in a language that was not mine, with a brain that processes information differently from most, in a country I had never lived in before.</p>
+    <p>The grades tell part of the story. The rest is harder to quantify: the morning I realized I had started thinking in English without noticing. The political debate where I held my position against classmates who had spoken English their whole lives. The music composition I finished and was genuinely proud of. The soccer game where my coaches wrote that I helped elevate the standard of the entire group. The moment I understood that dyslexia is not the opposite of intelligence — it is a different architecture of it.</p>
+    <p>I am going back to Italy. Not because it is easy, or comfortable, or the obvious choice for someone who just spent a year expanding his world. But because I believe that the most meaningful thing I can do with everything I have learned — about systems, about service, about what a country can be — is to go home and work toward making it better.</p>
+    <p>This portfolio does not represent the end of something. It represents the beginning of a direction.</p>
+    <div class="closing-quote">"The country I want to live in doesn't exist yet. That's exactly why I'm going back."</div>
+  </div>
+</section>
+
+<footer>
+  Enrico Longo &nbsp;·&nbsp; Brentwood College School &nbsp;·&nbsp; Graduation Capstone 2025–2026
+</footer>
+
+</body>
+</html>
